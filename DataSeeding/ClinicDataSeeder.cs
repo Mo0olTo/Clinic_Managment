@@ -2,6 +2,7 @@
 using Clinic_Managment.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Clinic_Managment.DataSeeding
 {
@@ -28,7 +29,7 @@ namespace Clinic_Managment.DataSeeding
 
         }
 
-
+           
         private static List<T> LoadFromJson<T>(string folder, string fileName)
         {
             var path = Path.Combine(folder, fileName);
@@ -38,9 +39,11 @@ namespace Clinic_Managment.DataSeeding
                 throw new FileNotFoundException($"Seed File Not Found :{path}");
             }
 
-            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            var data = File.ReadAllText(path);
+            var options = new JsonSerializerOptions(){ PropertyNameCaseInsensitive = true };
+            options.Converters.Add(new JsonStringEnumConverter());
 
-            return JsonSerializer.Deserialize<List<T>>(File.ReadAllText(path), options) ?? [];
+            return JsonSerializer.Deserialize<List<T>>( data, options) ?? [];
             
 
         }
