@@ -1,5 +1,7 @@
 
 using Clinic_Managment.Context;
+using Clinic_Managment.Repositories.Classes;
+using Clinic_Managment.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Clinic_Managment
@@ -19,10 +21,11 @@ namespace Clinic_Managment
             builder.Services.AddDbContext<ClinicDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-                
-            }
-            );
 
+            });
+
+            //here calling services after making generic repository
+            builder.Services.AddScoped(typeof(IGenaricRepository<>), typeof(GenaricRepository<>));
 
 
 
