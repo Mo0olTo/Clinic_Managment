@@ -29,6 +29,9 @@ namespace Clinic_Managment
 
             });
 
+            //swagger
+            builder.Services.AddSwaggerGen();
+
             //here adding mapping service
             builder.Services.AddAutoMapper(config =>
             {
@@ -53,6 +56,9 @@ namespace Clinic_Managment
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();
