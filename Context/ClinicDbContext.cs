@@ -4,11 +4,11 @@ using System.Reflection;
 
 namespace Clinic_Managment.Context
 {
-    public class ClinicDbContext:DbContext
+    public class ClinicDbContext : DbContext
     {
-        public ClinicDbContext(DbContextOptions<ClinicDbContext> options):base(options)
+        public ClinicDbContext(DbContextOptions<ClinicDbContext> options) : base(options)
         {
-            
+
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -20,6 +20,8 @@ namespace Clinic_Managment.Context
 
 
         public DbSet<Clinic> Clinics { get; set; }
+
+        public DbSet<Doctor> Doctors { get; set; }
 
 
     }
