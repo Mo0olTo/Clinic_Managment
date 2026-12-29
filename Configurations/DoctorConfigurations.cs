@@ -20,7 +20,7 @@ namespace Clinic_Managment.Configurations
                     .HasConversion<string>();
                     
 
-            builder.HasOne(c => c.Clinics)
+            builder.HasOne(c => c.Clinic)
                    .WithMany(d => d.Doctors)
                    .HasForeignKey(d => d.ClinicId)
                    .IsRequired()

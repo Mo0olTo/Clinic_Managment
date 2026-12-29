@@ -48,20 +48,10 @@ namespace Clinic_Managment.Controllers
 
         public async Task<ActionResult<ClinicDto>> Create(CreateClinicDto dto, CancellationToken ct)
         {
-            try
-            {
+            
                 var clinic = await _clinicService.CreateAsync(dto, ct);
                 return CreatedAtAction(nameof(GetById), new { Id = clinic.Id }, clinic);
-            }
-            catch (ConflictException ex)
-            {
-                return Problem(ex.Message , null ,ex.StatusCode);
-
-            }
-            catch (Exception)
-            {
-                throw;
-            }
+          
 
 
         }
@@ -75,18 +65,9 @@ namespace Clinic_Managment.Controllers
 
         public async Task<IActionResult> Update(int id, UpdateClinicDto dto, CancellationToken ct)
         {
-            try
-            {
+           
                 return await _clinicService.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
-            }
-            catch (ConflictException ex)
-            {
-                return Conflict(ex.Message);
-            }
-            catch (Exception)
-            {
-                throw;
-            }
+           
         
         }
 

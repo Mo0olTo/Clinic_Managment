@@ -1,5 +1,6 @@
 
 using Clinic_Managment.Context;
+using Clinic_Managment.Exceptions;
 using Clinic_Managment.Profiles;
 using Clinic_Managment.Repositories.Classes;
 using Clinic_Managment.Repositories.Interfaces;
@@ -43,6 +44,10 @@ namespace Clinic_Managment
             //here calling services after making generic repository
             builder.Services.AddScoped(typeof(IGenaricRepository<>), typeof(GenaricRepository<>));
             builder.Services.AddScoped<IClinicService, ClinicService>();
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
+
+            //Add service for globalexceptionHandler and if there one to give the problem details
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
 
 
             #endregion
@@ -53,6 +58,8 @@ namespace Clinic_Managment
             await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
+            //after making Global exception handler should make app use Exception Handler
+            app.UseExceptionHandler();
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();

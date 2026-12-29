@@ -12,7 +12,7 @@ namespace Clinic_Managment.Entities
         public int YearsOfExperience { get; set; }
 
         public int ClinicId { get; set; }
-        public Clinic Clinics { get; set; } = null!;
+        public Clinic Clinic { get; set; } = null!;
 
 
 

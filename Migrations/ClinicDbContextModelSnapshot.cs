@@ -116,13 +116,13 @@ namespace Clinic_Managment.Migrations
 
             modelBuilder.Entity("Clinic_Managment.Entities.Doctor", b =>
                 {
-                    b.HasOne("Clinic_Managment.Entities.Clinic", "Clinics")
+                    b.HasOne("Clinic_Managment.Entities.Clinic", "Clinic")
                         .WithMany("Doctors")
                         .HasForeignKey("ClinicId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Clinics");
+                    b.Navigation("Clinic");
                 });
 
             modelBuilder.Entity("Clinic_Managment.Entities.Clinic", b =>
