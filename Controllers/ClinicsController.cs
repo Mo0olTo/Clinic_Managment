@@ -1,4 +1,5 @@
 ﻿using Clinic_Managment.DTOs.Clinics;
+using Clinic_Managment.Exceptions;
 using Clinic_Managment.Services.Classes;
 using Clinic_Managment.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -41,22 +42,51 @@ namespace Clinic_Managment.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
         public async Task<ActionResult<ClinicDto>> Create(CreateClinicDto dto, CancellationToken ct)
         {
-            var clinic = await _clinicService.CreateAsync(dto, ct);
-            return CreatedAtAction(nameof(GetById), new { Id = clinic.Id }, clinic );
-     
+            try
+            {
+                var clinic = await _clinicService.CreateAsync(dto, ct);
+                return CreatedAtAction(nameof(GetById), new { Id = clinic.Id }, clinic);
+            }
+            catch (ConflictException ex)
+            {
+                return Problem(ex.Message , null ,ex.StatusCode);
+
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+
         }
 
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
         public async Task<IActionResult> Update(int id, UpdateClinicDto dto, CancellationToken ct)
         {
-            return await _clinicService.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
+            try
+            {
+                return await _clinicService.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
+            }
+            catch (ConflictException ex)
+            {
+                return Conflict(ex.Message);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         
         }
 
