@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Clinic_Managment.DTOs.Clinics;
 using Clinic_Managment.Entities;
+using Clinic_Managment.Exceptions;
 using Clinic_Managment.Repositories.Interfaces;
 using Clinic_Managment.Services.Interfaces;
 
@@ -32,6 +33,13 @@ namespace Clinic_Managment.Services.Classes
 
         public async Task<ClinicDto> CreateAsync(CreateClinicDto dto, CancellationToken ct = default)
         {
+            //Validatiions
+
+            if (await _clinicRepository.AnyAsync(c => c.Name == dto.Name, ct))
+            {
+                throw new ConflictException($"Clinic with Name {dto.Name} is Already Exists");
+            }
+
             var clinic = _mapper.Map<Clinic>(dto);
 
             await _clinicRepository.AddAsync(clinic, ct);
@@ -68,7 +76,10 @@ namespace Clinic_Managment.Services.Classes
             if (clinic is null) return false;
 
             //Validation for is exists or not 
-
+            if (await _clinicRepository.AnyAsync(c => c.Name == dto.Name, ct))
+            {
+                throw new ConflictException($"Clinic with Name {dto.Name} is Already Exists");
+            }
 
             _mapper.Map(dto, clinic);
 
