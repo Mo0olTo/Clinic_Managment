@@ -45,6 +45,7 @@ namespace Clinic_Managment
             builder.Services.AddScoped(typeof(IGenaricRepository<>), typeof(GenaricRepository<>));
             builder.Services.AddScoped<IClinicService, ClinicService>();
             builder.Services.AddScoped<IDoctorService, DoctorService>();
+            builder.Services.AddScoped<IPatientService, PatientService>();
 
             //Add service for globalexceptionHandler and if there one to give the problem details
             builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
