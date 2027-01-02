@@ -65,7 +65,13 @@ namespace Clinic_Managment.Services.Classes
 
             if (patient is null) return false;
 
-            _mapper.Map(patient, dto);
+            if (await _patientRepository.AnyAsync(p => p.Phone == dto.Phone, ct))
+            {
+
+                throw new ConflictException($"Patient Phone {dto.Phone} is already exists , add another number");
+            }
+
+            _mapper.Map(dto, patient);
 
             var result = await _patientRepository.UpdateAsync(patient , ct) > 0;
 
